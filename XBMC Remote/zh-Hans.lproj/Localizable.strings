@@ -296,3 +296,5 @@
 "Episodes" = "剧集";
 "Kodi actions" = "Kodi 操作";
 "Kodi windows" = "Kodi 窗口";
+"Cannot resolve host name/address" = "无法解析主机名 / 地址";
+"No Kodi server configured" = "未配置 Kodi 服务端";

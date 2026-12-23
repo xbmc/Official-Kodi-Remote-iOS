@@ -41,3 +41,10 @@
 "Episode identifier" = "Identificador d'episodi";
 "Blurred cover effect" = "Efecte de coberta borrosa";
 "Show local network notice" = "Mostra l'avís de la xarxa local";
+"Add-ons" = "Complements";
+"Files" = "Fitxers";
+"Kodi Settings" = "Configuració de Kodi";
+"Volume control" = "Control del volum";
+"CEC support via volume buttons" = "Compatibilitat amb CEC mitjançant els botons de volum";
+"The app controls volume via buttons and a slider. The slider will always change the Kodi internal volume level. The buttons allow to control AV equipment's volume level via CEC, if this mode is enabled and Kodi identified a compatible device. The CEC functionality is embedded within Kodi itself." = "L'aplicació controla el volum amb botons i un control lliscant. El control lliscant sempre canvia el nivell de volum intern de Kodi. Els botons permeten controlar el nivell de volum dels equips d'àudio i vídeo mitjançant CEC, si aquest mode està habilitat i Kodi ha identificat un dispositiu compatible. La funcionalitat CEC està integrada al mateix Kodi.";
+"Haptic feedback for remote" = "Resposta hàptica per al control remot";
