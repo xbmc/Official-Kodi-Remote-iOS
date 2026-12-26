@@ -296,3 +296,5 @@
 "Episodes" = "Avsnitt";
 "Kodi actions" = "Kodi-åtgärder";
 "Kodi windows" = "Kodi-fönster";
+"Cannot resolve host name/address" = "Kan inte slå upp värdnamn/adress";
+"No Kodi server configured" = "Ingen Kodi-server konfigurerad";
