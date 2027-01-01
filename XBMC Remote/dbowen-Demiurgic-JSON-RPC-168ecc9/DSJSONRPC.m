@@ -173,8 +173,13 @@
     NSData *data = dataTaskProp[@"dataBuffer"];
     long aID = [dataTaskProp[@"requestID"] longValue];
     
-    // If no error and data != nil, process the received data
-    if (error == nil && data) {
+    // Check for success (2xx) of the http request
+    NSHTTPURLResponse *response = (NSHTTPURLResponse*)task.response;
+    BOOL success = [response isKindOfClass:[NSHTTPURLResponse class]] &&
+                    response.statusCode >= 200 && response.statusCode < 300;
+    
+    // Process the received data
+    if (success && !error && data) {
         // Attempt to deserialize result
         NSError *jsonError = nil;
         NSDictionary *jsonResult = [NSJSONSerialization JSONObjectWithData:data options:kNilOptions error:&jsonError];
