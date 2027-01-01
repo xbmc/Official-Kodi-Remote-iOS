@@ -147,9 +147,8 @@
     serviceRequest.HTTPBody = postData;
     serviceRequest.timeoutInterval = (timeout > 0) ? timeout : 3600;
     
-    // Perform the JSON-RPC method call
+    // Create the JSON-RPC method call
     NSURLSessionDataTask *rpcDataTask = [self.rpcSession dataTaskWithRequest:serviceRequest];
-    [rpcDataTask resume];
     
     // Set properties for current data task
     NSMutableDictionary *dataTaskProp = [NSMutableDictionary new];
@@ -159,6 +158,9 @@
         dataTaskProp[@"callback"] = [completionHandler copy];
     }
     self.activeDataTasks[rpcDataTask] = dataTaskProp;
+    
+    // Address the request to server
+    [rpcDataTask resume];
     
     return aID;
 }
@@ -203,7 +205,7 @@
             }
         }
         // The JSON server passed back an error for the response
-        else if (!jsonError && jsonResult[@"error"] != nil && [jsonResult[@"error"] isKindOfClass:[NSDictionary class]]) {
+        else if (jsonResult[@"error"] && [jsonResult[@"error"] isKindOfClass:[NSDictionary class]]) {
             // Pass the error to completion handler
             if (completionHandler) {
                 DSJSONRPCError *jsonRPCError = [DSJSONRPCError errorWithData:jsonResult[@"error"]];
