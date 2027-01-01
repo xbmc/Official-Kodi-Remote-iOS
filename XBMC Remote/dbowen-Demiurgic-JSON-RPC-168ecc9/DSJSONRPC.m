@@ -149,7 +149,6 @@
     
     // Perform the JSON-RPC method call
     NSURLSessionDataTask *rpcDataTask = [self.rpcSession dataTaskWithRequest:serviceRequest];
-    [rpcDataTask resume];
     
     // Set properties for current data task
     NSMutableDictionary *dataTaskProp = [NSMutableDictionary new];
@@ -159,6 +158,7 @@
         dataTaskProp[@"callback"] = [completionHandler copy];
     }
     self.activeDataTasks[rpcDataTask] = dataTaskProp;
+    [rpcDataTask resume];
     
     return aID;
 }
