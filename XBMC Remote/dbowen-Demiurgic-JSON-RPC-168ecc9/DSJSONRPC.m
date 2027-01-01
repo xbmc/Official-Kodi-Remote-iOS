@@ -202,6 +202,15 @@
                 completionHandler(methodName, aID, nil, jsonRPCError, aError);
             }
         }
+        // JSON response properties unexpected. Avoid boolean values are compared with 0 and 1 numbers.
+        else if (CFGetTypeID((__bridge CFTypeRef)jsonResult[@"id"]) == CFBooleanGetTypeID() ||
+                 ![jsonResult[@"id"] isEqual:dataTaskProp[@"requestID"]] || ![jsonResult[@"jsonrpc"] isEqual:@"2.0"] ) {
+            // Pass the error to completion handler
+            if (completionHandler) {
+                NSError *aError = [NSError errorWithDomain:RPC_DOMAIN code:DSJSONRPCParseError userInfo:@{NSLocalizedDescriptionKey: LOCALIZED_STR(@"Received unexpected JSON object.")}];
+                completionHandler(methodName, aID, nil, nil, aError);
+            }
+        }
         // The JSON server passed back an error for the response
         else if (!jsonError && jsonResult[@"error"] != nil && [jsonResult[@"error"] isKindOfClass:[NSDictionary class]]) {
             // Pass the error to completion handler
