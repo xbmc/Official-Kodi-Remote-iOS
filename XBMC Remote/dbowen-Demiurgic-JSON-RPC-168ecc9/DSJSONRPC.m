@@ -203,7 +203,7 @@
             }
         }
         // The JSON server passed back an error for the response
-        else if (!jsonError && jsonResult[@"error"] != nil && [jsonResult[@"error"] isKindOfClass:[NSDictionary class]]) {
+        else if (jsonResult[@"error"] && [jsonResult[@"error"] isKindOfClass:[NSDictionary class]]) {
             // Pass the error to completion handler
             if (completionHandler) {
                 DSJSONRPCError *jsonRPCError = [DSJSONRPCError errorWithData:jsonResult[@"error"]];
