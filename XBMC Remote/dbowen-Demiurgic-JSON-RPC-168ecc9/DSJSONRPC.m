@@ -233,6 +233,14 @@
             }
         }
     }
+    // HTTP without success
+    else if (!success && response) {
+        // Pass the error to completion handler
+        if (completionHandler) {
+            NSError *aError = [NSError errorWithDomain:RPC_DOMAIN code:DSJSONRPCParseError userInfo:@{NSLocalizedDescriptionKey: LOCALIZED_STR_ARGS(@"Error. Received HTTP status = %ld.", response.statusCode)}];
+            completionHandler(methodName, aID, nil, nil, aError);
+        }
+    }
     // Connection error
     else {
         // Pass the error to completion handler
