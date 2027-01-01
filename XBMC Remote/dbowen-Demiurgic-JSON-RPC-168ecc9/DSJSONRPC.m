@@ -209,7 +209,7 @@
         }
         // JSON response properties unexpected. Avoid boolean values are compared with 0 and 1 numbers.
         else if ((jsonResult[@"id"] && CFGetTypeID((__bridge CFTypeRef)jsonResult[@"id"]) == CFBooleanGetTypeID()) ||
-                 (![jsonResult[@"id"] isEqual:dataTaskProp[@"requestID"]] && (!jsonResult[@"error"] || (jsonResult[@"error"] && ![jsonResult[@"id"] isKindOfClass:[NSNull class]]))) ||
+                 (![jsonResult[@"id"] isEqual:dataTaskProp[@"requestID"]] && (!jsonResult[@"error"] || (jsonResult[@"error"] && [jsonResult[@"error"] isKindOfClass:[NSDictionary class]] && ![jsonResult[@"id"] isKindOfClass:[NSNull class]]))) ||
                  ![jsonResult[@"jsonrpc"] isEqual:@"2.0"] ) {
             // Pass the error to completion handler
             if (completionHandler) {
